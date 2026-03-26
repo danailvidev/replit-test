@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/shopy-smart-dashboard/"
+title = "Shopy Smart Dashboard"
+version = "1.0.0"
+id = "artifacts/shopy-smart-dashboard"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/shopy-smart-dashboard/" ]
+localPort = 19924
+
+[services.development]
+run = "pnpm --filter @workspace/shopy-smart-dashboard run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/shopy-smart-dashboard", "run", "build" ]
+publicDir = "artifacts/shopy-smart-dashboard/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19924"
+BASE_PATH = "/shopy-smart-dashboard/"
