@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "zY0bFOX9J89AKFxEWTakd"
+uri = "file://screenshots/dashboard-background.jpg"
+type = "image"
+title = "Dashboard Background Animation"
