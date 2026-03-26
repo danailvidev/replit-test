@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/dashboard-bg-app/"
+title = "Dashboard Background Animation"
+version = "1.0.0"
+id = "artifacts/dashboard-bg-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/dashboard-bg-app/" ]
+localPort = 18919
+
+[services.development]
+run = "pnpm --filter @workspace/dashboard-bg-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dashboard-bg-app", "run", "build" ]
+publicDir = "artifacts/dashboard-bg-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18919"
+BASE_PATH = "/dashboard-bg-app/"
